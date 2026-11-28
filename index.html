@@ -315,7 +315,7 @@ footer a{color:#DDE6D9}
 <footer><div class="wrap">
   <div><b>Planer Gabinetu</b> – produkt PCR Butterfly<br>Autorka: Katarzyna Walioszczyk-Urbaniak, psycholożka<br><a href="https://www.pcrbutterfly.pl">pcrbutterfly.pl</a></div>
   <div><b>Sprzedawca</b><br>Profesjonalne Centrum Rozwoju Butterfly Sp. z o.o.<br>ul. Zamolska 5C, 98-338 Sulmierzyce · NIP 9492206455</div>
-  <div><b>Kontakt</b><br><a href="mailto:biuro@pcrbutterfly.pl">biuro@pcrbutterfly.pl</a><br><a href="#" class="js-regulamin">Regulamin</a> · <a href="#" class="js-prywatnosc">Polityka prywatności</a></div>
+  <div><b>Kontakt</b><br><a href="mailto:biuro@pcrbutterfly.pl">biuro@pcrbutterfly.pl</a><br><a href="#" class="js-regulamin">Regulamin</a> · <a href="#" class="js-prywatnosc">Polityka prywatności</a> · <a href="#" onclick="pgCookieSettings();return false">Ustawienia cookies</a></div>
 </div></footer>
 
 <a class="btn primary sticky-buy js-buy" href="#cena">Kup Planer · 149 zł</a>
@@ -347,5 +347,6 @@ const film = document.getElementById('film'), pb = document.getElementById('play
 pb.addEventListener('click', () => { film.play(); pb.classList.add('hide') });
 film.addEventListener('pause', () => { if (!film.ended) return; pb.classList.remove('hide') });
 </script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
