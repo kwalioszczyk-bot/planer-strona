@@ -23,7 +23,7 @@
   // Kliknięcie „Kup” (link do koszyka Easytools) = InitiateCheckout
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="cart.easy.tools"]');
-    if (a) track('InitiateCheckout', { value: 149, currency: 'PLN', content_name: 'Planer Gabinetu' });
+    if (a) track('InitiateCheckout', { value: window.PG_PRICE || 149, currency: 'PLN', content_name: 'Planer Gabinetu' });
   }, true);
 
   function css() {
