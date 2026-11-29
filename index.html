@@ -337,13 +337,13 @@ if (new Date() < PROMO.koniec) {
   window.PG_PRICE = PROMO.cena;
   LINKI.kup += '?promo=' + PROMO.kod;
   document.getElementById('promo').hidden = false;
-  document.querySelectorAll('.pp').forEach(e => e.closest('.btn') ? e.replaceWith(String(PROMO.cena)) : (e.textContent = PROMO.cena));
-  document.querySelectorAll('.btn').forEach(b => b.normalize());
   document.querySelectorAll('.promo-old').forEach(e => e.hidden = false);
   document.getElementById('ribbon').textContent = 'Mikołajkowa wyprzedaż';
   document.getElementById('oldline').innerHTML = 'tylko do 6 grudnia, potem 149 zł · mniej niż jedna konsultacja';
   document.getElementById('finalnote').textContent = 'w mikołajkowej cenie do 6 grudnia';
 }
+document.querySelectorAll('.pp').forEach(e => e.closest('.btn') ? e.replaceWith(String(window.PG_PRICE)) : (e.textContent = window.PG_PRICE));
+document.querySelectorAll('.btn').forEach(b => b.normalize());
 for (const [k, cls] of [['kup','.js-buy'],['demo','.js-demo'],['regulamin','.js-regulamin'],['prywatnosc','.js-prywatnosc']])
   if (LINKI[k]) document.querySelectorAll(cls).forEach(a => a.href = LINKI[k]);
 
