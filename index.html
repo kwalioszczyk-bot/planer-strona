@@ -219,7 +219,7 @@ footer a{color:#DDE6D9}
     <div class="eyebrow">Od psycholożki dla psychologów</div>
     <h2>Zrobiłam go najpierw dla siebie</h2>
     <p class="quote">Bałam się pytania, czy moja dokumentacja przeszłaby kontrolę. Żaden program nie był jednocześnie prywatny, wygodny i stworzony pod pracę psychologa. Więc go zrobiłam.</p>
-    <p class="lead" style="font-size:18px">Od 25 lat pracuję z ludźmi. Prowadzę Centrum Psychologii i Psychoedukacji NewWay i na Planerze pracuję codziennie w swoim gabinecie. Zobacz w 40 sekund, jak to wygląda.</p>
+    <p class="lead" style="font-size:18px">Od 25 lat pracuję z ludźmi. Prowadzę Centrum Psychologii i Psychoedukacji NewWay i na Planerze pracuję codziennie w swoim gabinecie. Zobacz w krótkim filmie, jak to wygląda.</p>
     <div class="sign"><div class="av">KW</div><div><b>Katarzyna Walioszczyk-Urbaniak</b><small>psycholożka, pedagożka · Centrum NewWay</small></div></div>
   </div>
 </div></section>
@@ -341,6 +341,7 @@ if (new Date() < PROMO.koniec) {
   document.getElementById('ribbon').textContent = 'Mikołajkowa wyprzedaż';
   document.getElementById('oldline').innerHTML = 'tylko do 6 grudnia, potem 149 zł · mniej niż jedna konsultacja';
   document.getElementById('finalnote').textContent = 'w mikołajkowej cenie do 6 grudnia';
+  document.getElementById('film').src = 'assets/reklama/planer-reklama-mikolajki-v5-9x16.mp4';
 }
 document.querySelectorAll('.pp').forEach(e => e.closest('.btn') ? e.replaceWith(String(window.PG_PRICE)) : (e.textContent = window.PG_PRICE));
 document.querySelectorAll('.btn').forEach(b => b.normalize());
