@@ -24,6 +24,8 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="cart.easy.tools"]');
     if (a) track('InitiateCheckout', { value: window.PG_PRICE || 149, currency: 'PLN', content_name: 'Planer Gabinetu' });
+    var d = e.target.closest && e.target.closest('a[href*="#demo"]');
+    if (d) track('ViewContent', { content_name: 'Planer Gabinetu – demo' });
   }, true);
 
   function css() {
