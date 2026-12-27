@@ -32,12 +32,13 @@
     if (document.getElementById('pg-cc-css')) return;
     var s = document.createElement('style'); s.id = 'pg-cc-css';
     s.textContent =
-      '#pg-cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1f2937;' +
-      'border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:16px 18px;font:15px/1.5 inherit;font-family:inherit}' +
-      '#pg-cc p{margin:0 0 12px}#pg-cc a{color:inherit;text-decoration:underline}' +
-      '#pg-cc .b{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}' +
-      '#pg-cc button{cursor:pointer;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;border:1px solid #d1d5db;background:#fff;color:#1f2937}' +
-      '#pg-cc button.ok{background:#1f2937;border-color:#1f2937;color:#fff}';
+      '#pg-cc{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;color:#2b2b2b;border-top:1px solid #d6d3d4;' +
+      'box-shadow:0 -8px 24px rgba(0,0,0,.1);padding:10px 16px calc(10px + env(safe-area-inset-bottom));font:13px/1.4 inherit;font-family:inherit;' +
+      'display:flex;gap:8px 20px;align-items:center;justify-content:center;flex-wrap:wrap}' +
+      '#pg-cc p{margin:0;font-size:13px;line-height:1.4;max-width:640px}#pg-cc a{color:inherit;text-decoration:underline}' +
+      '#pg-cc .b{display:flex;gap:8px}' +
+      '#pg-cc button{cursor:pointer;border-radius:999px;min-height:40px;padding:6px 18px;font:inherit;font-size:14px;font-weight:600;border:1px solid #2b2b2b;background:#fff;color:#2b2b2b}' +
+      '@media(max-width:700px){#pg-cc .b{width:100%}#pg-cc button{flex:1}body.pg-cc-on .sticky-buy{display:none!important}}';
     document.head.appendChild(s);
   }
 
@@ -46,12 +47,12 @@
     css();
     var d = document.createElement('div'); d.id = 'pg-cc'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Zgoda na pliki cookies');
     d.innerHTML =
-      '<p>Za Twoją zgodą używamy Piksela Meta (Facebook, Instagram), żeby mierzyć skuteczność naszych reklam i pokazywać je osobom zainteresowanym Planerem. ' +
-      'Bez zgody strona działa tak samo. Szczegóły w <a href="/polityka-prywatnosci.html#cookies">polityce prywatności</a>.</p>' +
+      '<p>Za Twoją zgodą używamy Piksela Meta do pomiaru i wyświetlania reklam. <a href="/polityka-prywatnosci.html#cookies">Szczegóły</a></p>' +
       '<div class="b"><button type="button" class="no">Tylko niezbędne</button><button type="button" class="ok">Akceptuję</button></div>';
-    d.querySelector('.ok').onclick = function () { set('granted'); d.remove(); loadPixel(); };
-    d.querySelector('.no').onclick = function () { set('denied'); d.remove(); };
-    document.body.appendChild(d);
+    function close() { d.remove(); document.body.classList.remove('pg-cc-on'); }
+    d.querySelector('.ok').onclick = function () { set('granted'); close(); loadPixel(); };
+    d.querySelector('.no').onclick = function () { set('denied'); close(); };
+    document.body.appendChild(d); document.body.classList.add('pg-cc-on');
   }
 
   // Link „Ustawienia cookies” (np. w stopce) ponownie otwiera baner

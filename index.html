@@ -188,6 +188,27 @@ footer a{color:var(--ink)}
 @media(max-width:700px){section{padding:72px 0}nav .brand small,nav .logo small,nav small{display:none}nav .btn{white-space:nowrap}nav .logo{flex-shrink:0}#ribbon{white-space:nowrap}.sticky-buy{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:50;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.28)}footer{padding-bottom:110px}}
 .price s{font-size:40px;color:var(--muted);font-weight:500;margin-right:6px}
 .demo-note{font-size:14px;color:var(--muted);margin:10px 0 0;max-width:460px}
+.mob{display:none!important}
+.asbox{margin-top:44px}
+@media(min-width:701px) and (max-height:860px){.hero{padding-top:28px}.hero-art{max-width:120px!important}}
+.sendme{margin-top:32px;background:var(--card);border-radius:28px;padding:26px 24px}
+.sendme h3{margin-bottom:8px}.sendme p{color:var(--muted);font-size:16px;margin-bottom:18px}
+.sendrow{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){
+  .desk{display:none!important}.mob{display:block!important}
+  .hero{padding:26px 0 0}.hero .grid{gap:0}.hero-art{display:none}
+  .hero .eyebrow{margin-bottom:12px;font-size:12px;letter-spacing:.12em}
+  .hero h1{font-size:33px;margin-bottom:14px}
+  .hero .lead{font-size:17px;line-height:1.55;margin-bottom:20px}
+  .hero .ctas{gap:10px;margin-bottom:16px}.hero .ctas .btn{flex:1 1 100%;justify-content:space-between}
+  .trust{font-size:14px}.trust span:nth-child(n+2){display:none}
+  nav .wrap{height:62px;padding:0 16px 0 20px}.brand{font-size:17px;white-space:nowrap;gap:8px}.brand i{width:34px;height:34px;flex:0 0 34px;font-size:16px}nav .btn{font-size:13px;padding-left:16px;gap:8px}
+  .jedno{padding-top:26px}.asbox{margin-top:0}
+  .sendrow .btn{flex:1 1 100%;justify-content:space-between}
+  .sticky-buy{transform:translateY(140%);transition:transform .3s}
+  .sticky-buy.show{transform:none}
+}
+@media(max-width:380px){nav .btn::after{display:none}nav .btn{padding:8px 16px}}
 </style>
 </head>
 <body>
@@ -198,16 +219,17 @@ footer a{color:var(--ink)}
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap grid">
-  <div class="reveal">
+  <div>
     <figure class="art hero-art" style="max-width:230px;margin:0 0 12px"><img src="assets/img/hero.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
     <div class="eyebrow">Dla psychologów i psychoterapeutów</div>
-    <h1>Dokumentacja gabinetu <em>bez obaw</em> o RODO</h1>
-    <p class="lead">Cyfrowy planer na tablet lub komputer, stworzony przez psycholożkę. Każdy pacjent dostaje kod, dane zostają zaszyfrowane na Twoim urządzeniu, a Ty piszesz rysikiem albo na klawiaturze, jak Ci wygodniej.</p>
+    <h1><span class="desk">Dokumentacja gabinetu <em>bez obaw</em> o RODO</span><span class="mob">Piszesz jedno zdanie. <em>Planer układa resztę</em></span></h1>
+    <p class="lead mob">Planer gabinetu dla psychologa. Terminy, sesje i zgody w jednym miejscu, zaszyfrowane na Twoim urządzeniu.</p>
+    <p class="lead desk">Cyfrowy planer na tablet lub komputer, stworzony przez psycholożkę. Każdy pacjent dostaje kod, dane zostają zaszyfrowane na Twoim urządzeniu, a Ty piszesz rysikiem albo na klawiaturze, jak Ci wygodniej.</p>
     <div class="ctas"><a class="btn primary js-demo" href="#" target="_blank" rel="noopener">Wypróbuj za darmo</a><a class="btn ghost js-buy" href="#cena">Kup za <span class="pp">69,99</span> zł</a></div>
-    <p class="demo-note">Demo działa od razu w przeglądarce, bez rejestracji i bez podawania danych. Przykładowi pacjenci, prawdziwy planer.</p>
+    <p class="demo-note desk">Demo działa od razu w przeglądarce, bez rejestracji i bez podawania danych. Przykładowi pacjenci, prawdziwy planer.</p>
     <div class="trust"><span>Płacisz raz, bez abonamentu</span><span>Bez chmury i serwera</span><span>Instalacja w 10 minut</span></div>
   </div>
-  <div class="reveal" style="position:relative">
+  <div class="reveal desk" style="position:relative">
     <div class="tablet"><img src="assets/home.webp" alt="Ekran główny Planera Gabinetu: spis treści, kalendarz, sesje dnia" width="1440" height="900"></div>
     <div class="badge-float bf1"><div class="ico" style="background:var(--sage)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><b>AES-256</b><br>szyfrowanie na urządzeniu</div></div>
     <div class="badge-float bf2"><div class="ico" style="background:var(--rose)"><svg viewBox="0 0 24 24" fill="none" stroke="#B8735A" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div><div><b>P-001</b><br>kod nadaje planer</div></div>
@@ -215,9 +237,14 @@ footer a{color:var(--ink)}
 </div></header>
 
 <section class="jedno" id="jednym-zdaniem"><div class="wrap">
-  <div class="center reveal"><div class="eyebrow">Nowość w Planerze</div><h2>Piszesz jedno zdanie. <em>Planer układa resztę</em></h2><p class="lead" style="margin-top:16px">Termin trafia do kalendarza, odwołana sesja znika z planu, a zaległy opis czeka na liście. Ty tylko potwierdzasz.</p></div>
-  <div class="reveal" style="margin-top:44px"><div id="asDemo"></div></div>
+  <div class="center reveal desk"><div class="eyebrow">Nowość w Planerze</div><h2>Piszesz jedno zdanie. <em>Planer układa resztę</em></h2><p class="lead" style="margin-top:16px">Termin trafia do kalendarza, odwołana sesja znika z planu, a zaległy opis czeka na liście. Ty tylko potwierdzasz.</p></div>
+  <div class="asbox"><div id="asDemo"></div></div>
   <p class="center" style="margin-top:20px;color:var(--muted);font-size:15px">Przykładowe osoby i terminy. Kliknij w pole i wpisz własne zdanie, nic nie zostanie wysłane ani zapisane.</p>
+  <div class="sendme mob">
+    <h3>Jesteś teraz na telefonie?</h3>
+    <p>Planer najwygodniej działa na tablecie lub komputerze. Wyślij sobie link i otwórz go tam.</p>
+    <div class="sendrow"><a class="btn primary" id="mailLink" href="#">Wyślij link na e-mail</a><button type="button" class="btn ghost" id="copyLink">Skopiuj link</button></div>
+  </div>
 </div></section>
 
 <section class="problem"><div class="wrap">
@@ -370,7 +397,22 @@ document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () =
   document.querySelectorAll('.fbtn').forEach(x => x.classList.remove('on')); b.classList.add('on');
   fimg.style.opacity = 0; setTimeout(() => { fimg.src = 'assets/' + b.dataset.img + '.webp'; fimg.onload = () => fimg.style.opacity = 1 }, 200);
 }));
-['day','patients','pat_pierwsza','pat_icd','pat_sesje','pat_opinie'].forEach(n => { const i = new Image(); i.src = 'assets/' + n + '.webp' });
+addEventListener('load', () => setTimeout(() => ['day','patients','pat_pierwsza','pat_icd','pat_sesje','pat_opinie'].forEach(n => { const i = new Image(); i.src = 'assets/' + n + '.webp' }), 2500));
+
+/* telefon: dolny przycisk dopiero, gdy główne przyciski zjadą z ekranu */
+new IntersectionObserver(e => document.querySelector('.sticky-buy').classList.toggle('show', !e[0].isIntersecting && e[0].boundingClientRect.top < 0)).observe(document.querySelector('.hero .ctas'));
+
+/* telefon: link do siebie */
+const ADRES = 'https://planer.pcrbutterfly.pl/';
+document.getElementById('mailLink').href = 'mailto:?subject=' + encodeURIComponent('Planer Gabinetu – do otwarcia na komputerze') + '&body=' + encodeURIComponent('Planer Gabinetu dla psychologa: ' + ADRES + '\n\nDarmowe demo: ' + LINKI.demo);
+document.getElementById('copyLink').addEventListener('click', async e => {
+  const b = e.currentTarget; let ok = true;
+  try { await navigator.clipboard.writeText(ADRES) } catch (x) {
+    const t = document.createElement('textarea'); t.value = ADRES; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy') } catch (y) { ok = false } t.remove();
+  }
+  b.textContent = ok ? 'Skopiowano' : 'planer.pcrbutterfly.pl'; setTimeout(() => b.textContent = 'Skopiuj link', 2500);
+});
 
 const film = document.getElementById('film'), pb = document.getElementById('playBtn');
 pb.addEventListener('click', () => { film.play(); pb.classList.add('hide') });
@@ -404,6 +446,6 @@ film.addEventListener('pause', () => { if (!film.ended) return; pb.classList.rem
   else { const seen = new IntersectionObserver(e => { if (e[0].isIntersecting) { seen.disconnect(); play() } }, { threshold: .35 }); seen.observe(host) }
 }
 </script>
-<script src="assets/consent.js" defer></script>
+<script src="assets/consent.js?v=20261227b" defer></script>
 </body>
 </html>
